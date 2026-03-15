@@ -1,0 +1,135 @@
+# ── Connection ───────────────────────────────────────────────
+password: stoecken
+source_ics: https://outlook.office365.com/owa/calendar/a0c0f99820554f3386427b3cfe423475@contitech.de/835a781574a54c608cb8dbf0a2a340258281013498176739832/calendar.ics
+
+# ── Rules ────────────────────────────────────────────────────
+#
+# filter (null = ignore / match anything)
+#   days        : null | list of: mon tue wed thu fri sat sun
+#   time        : null | list of conditions (all must match)
+#   date        : null | list of conditions (all must match)
+#   busy_status : null | FREE | BUSY | TENTATIVE | OOF | …
+#   name        : null | list of conditions (all must match)
+#   recurrent   : null | true | false
+#
+# time condition types:
+#   - type: allday
+#   - type: exact   →  starts: "HH:MM"
+#   - type: range   →  from: "HH:MM"        to: "HH:MM"
+#   - type: before  →  at: "HH:MM"
+#   - type: after   →  at: "HH:MM"
+#
+# date condition types:
+#   - type: exact   →  at: "YYYY-MM-DD"
+#   - type: range   →  from: "YYYY-MM-DD"   to: "YYYY-MM-DD"
+#   - type: before  →  at: "YYYY-MM-DD"
+#   - type: after   →  at: "YYYY-MM-DD"
+#
+# name condition types:
+#   - type: exact      →  text: "Full Title"
+#   - type: contains   →  text: "partial"
+#   - type: startswith →  text: "Prefix"
+#   - type: endswith   →  text: "Suffix"
+#
+# apply (null = leave unchanged)
+#   name        : "New Title" | null
+#   busy_status : BUSY | FREE | … | null
+#   location    : "Room 1"    | null
+#   reminder    : 15          | null  (minutes before start; replaces existing)
+#   remove      : true        | null
+#
+# First matching rule wins. Unmatched events pass through unchanged.
+
+rules:
+    # Verstecke "Morgen"
+    - filter:
+          time:
+              - type: exact
+                starts: "06:00"
+                ends: "09:00"
+          busy_status: tentative
+          recurrent: true
+      apply:
+          name: "Morgen"
+          remove: true
+    # Verstecke "Supplies"
+    - filter:
+          time:
+              - type: exact
+                starts: "11:00"
+                ends: "11:00"
+          recurrent: true
+      apply:
+          name: "Supplies"
+          remove: true
+    # Verstecke "Mittagessen"
+    - filter:
+          time:
+              - type: exact
+                starts: "11:30"
+                ends: "12:30"
+          busy_status: tentative
+          recurrent: true
+      apply:
+          name: "Mittagessen"
+          remove: true
+    # Verstecke "Abend"
+    - filter:
+          time:
+              - type: exact
+                starts: "16:00"
+                ends: "21:00"
+          busy_status: tentative
+          recurrent: true
+      apply:
+          name: "Abend"
+          remove: true
+    # Benenne "Standup"
+    - filter:
+          days:
+              - mon
+              - wed
+              - fri
+          time:
+              - type: exact
+                starts: "08:40"
+                ends: "09:00"
+          recurrent: true
+      apply:
+          name: "Daily Standup"
+          reminder: 30
+    # Benenne "Team Meeting"
+    - filter:
+          days:
+              - wed
+          time:
+              - type: exact
+                starts: "09:00"
+                ends: "10:00"
+          recurrent: true
+      apply:
+          name: "Team Meeting"
+    # Benenne "JF"
+    - filter:
+          days:
+              - tue
+          time:
+              - type: exact
+                starts: "10:05"
+                ends: "11:00"
+          recurrent: true
+      apply:
+          name: "JF HMI"
+          reminder: 30
+    # Benenne "Technical Team Review"
+    - filter:
+          days:
+              - mon
+          time:
+              - type: exact
+                starts: "10:00"
+                ends: "11:50"
+          recurrent: true
+      apply:
+          name: "Technical Team Review"
+          reminder: 30

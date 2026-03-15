@@ -1,0 +1,3 @@
+<FilesMatch "^(?!ics\.php$)">
+    Require all denied
+</FilesMatch>

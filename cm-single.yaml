@@ -1,0 +1,10 @@
+# ── Connection ───────────────────────────────────────────────
+password: stoecken
+source_ics: https://cal.neonish.com/ics.php?cal=cm&pw=stoecken
+
+rules:
+    - filter:
+          # Verstecke "recurrent"
+          recurrent: true
+      apply:
+          remove: true
